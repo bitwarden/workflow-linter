@@ -5,7 +5,7 @@
 # https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
 
 # Default file owners
-* @bitwarden/dept-bre
+* @bitwarden/team-build-tooling
 
 # AppSec owns default_actions, actionlint_version, and zizmor config files
 src/bitwarden_workflow_linter/default_actions.json @bitwarden/team-appsec
@@ -14,10 +14,10 @@ zizmor.yml @bitwarden/team-appsec
 
 
 # Docker-related files
-**/Dockerfile @bitwarden/team-appsec @bitwarden/dept-bre
-**/*.dockerignore @bitwarden/team-appsec @bitwarden/dept-bre
-**/entrypoint.sh @bitwarden/team-appsec @bitwarden/dept-bre
-**/docker-compose.yml @bitwarden/team-appsec @bitwarden/dept-bre
+**/Dockerfile @bitwarden/team-appsec @bitwarden/team-build-tooling
+**/*.dockerignore @bitwarden/team-appsec @bitwarden/team-build-tooling
+**/entrypoint.sh @bitwarden/team-appsec @bitwarden/team-build-tooling
+**/docker-compose.yml @bitwarden/team-appsec @bitwarden/team-build-tooling
 
 # Claude related files
 .claude/ @bitwarden/team-ai-sme
