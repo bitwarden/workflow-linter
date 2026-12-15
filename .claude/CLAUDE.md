@@ -8,12 +8,12 @@
 
 ### High-Level Details
 
--   **Type**: Python CLI application and library (~86 Python files)
--   **Language**: Python 3.13.5 (minimum 3.11 supported)
--   **Package Manager**: pipenv for dependencies, hatch for building/publishing
--   **Distribution**: Published to PyPI as `bitwarden_workflow_linter`
--   **CLI Command**: `bwwl`
--   **Organizational Impact**: Rules affect CI/CD across entire Bitwarden codebase
+- **Type**: Python CLI application and library (~86 Python files)
+- **Language**: Python 3.13.5 (minimum 3.11 supported)
+- **Package Manager**: pipenv for dependencies, hatch for building/publishing
+- **Distribution**: Published to PyPI as `bitwarden_workflow_linter`
+- **CLI Command**: `bwwl`
+- **Organizational Impact**: Rules affect CI/CD across entire Bitwarden codebase
 
 ## Build & Development Setup
 
@@ -24,6 +24,10 @@
 pipenv install --dev
 pipenv shell
 pip install -e .
+
+# Git hooks (husky/lint-staged/prettier) - install pnpm via corepack, never `npm i -g pnpm`
+corepack enable
+pnpm install
 
 # Testing (ALWAYS run before submitting changes)
 pytest tests --cov=src
@@ -38,9 +42,9 @@ pytype src
 
 ### Task Runner Shortcuts
 
--   `task test:cov` - Run tests with coverage
--   `task fmt` - Format code with black
--   `task lint` - Run pylint
+- `task test:cov` - Run tests with coverage
+- `task fmt` - Format code with black
+- `task lint` - Run pylint
 
 ## Key Project Structure
 
@@ -49,8 +53,8 @@ pytype src
 **CLI Entry**: `src/bitwarden_workflow_linter/cli.py:main()`
 **Configuration**:
 
--   `settings.yaml` (local overrides)
--   `src/bitwarden_workflow_linter/default_settings.yaml` (defaults)
+- `settings.yaml` (local overrides)
+- `src/bitwarden_workflow_linter/default_settings.yaml` (defaults)
 
 ## Rule Development - Organization-Wide Impact
 
@@ -70,9 +74,9 @@ pytype src
 
 **Key principles:**
 
--   **Gradual Rollout**: New rules start as `warning`, then upgrade to `error`
--   **Impact Assessment**: Test against representative workflows before activation
--   **Communication**: Coordinate with teams before deploying breaking changes
+- **Gradual Rollout**: New rules start as `warning`, then upgrade to `error`
+- **Impact Assessment**: Test against representative workflows before activation
+- **Communication**: Coordinate with teams before deploying breaking changes
 
 ### Adding New Rules
 
@@ -87,18 +91,18 @@ pytype src
 
 ### Rule Impact Levels
 
--   **ERROR Level**: Block CI/CD across all Bitwarden repositories - handle with extreme care
--   **WARNING Level**: Generate notifications but don't block - safer for initial rollout
+- **ERROR Level**: Block CI/CD across all Bitwarden repositories - handle with extreme care
+- **WARNING Level**: Generate notifications but don't block - safer for initial rollout
 
 ## Security Considerations
 
 ### Critical Security Rules (Organization-Wide)
 
--   **Action Pinning**: `step_pinned.py` enforces SHA pinning (not tags) at ERROR level across all repos
-    -   Example: `uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2`
--   **Approved Actions**: `step_approved.py` enforces use of pre-approved actions only
--   **Permissions**: `permissions_exist.py` enforces explicit permissions in workflows
--   **PR Target Protection**: `check_pr_target.py` prevents dangerous `pull_request_target` usage
+- **Action Pinning**: `step_pinned.py` enforces SHA pinning (not tags) at ERROR level across all repos
+    - Example: `uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2`
+- **Approved Actions**: `step_approved.py` enforces use of pre-approved actions only
+- **Permissions**: `permissions_exist.py` enforces explicit permissions in workflows
+- **PR Target Protection**: `check_pr_target.py` prevents dangerous `pull_request_target` usage
 
 **Security rule changes affect organization-wide security posture - always coordinate with security team.**
 
@@ -106,20 +110,20 @@ pytype src
 
 ### Rule Activation Order
 
--   **ERROR**: Activating rules before release causes import errors across all Bitwarden repositories
--   **SOLUTION**: Always merge rule implementation first, then activate after PyPI release
+- **ERROR**: Activating rules before release causes import errors across all Bitwarden repositories
+- **SOLUTION**: Always merge rule implementation first, then activate after PyPI release
 
 ### Organization-Wide Impact
 
--   **ERROR**: Deploying ERROR-level rules without testing breaks CI across hundreds of repositories
--   **SOLUTION**: Start with WARNING level, test extensively, coordinate rollout via `RULE_ROLLOUT.md`
+- **ERROR**: Deploying ERROR-level rules without testing breaks CI across hundreds of repositories
+- **SOLUTION**: Start with WARNING level, test extensively, coordinate rollout via `RULE_ROLLOUT.md`
 
 ### Testing Best Practices
 
--   Tests change directories to avoid repo-specific paths
--   Use `default_settings.yaml` instead of repo `settings.yaml` in tests
--   Run with `--strict` flag to catch warnings as errors
--   Test rules against diverse workflow patterns from different Bitwarden repositories
+- Tests change directories to avoid repo-specific paths
+- Use `default_settings.yaml` instead of repo `settings.yaml` in tests
+- Run with `--strict` flag to catch warnings as errors
+- Test rules against diverse workflow patterns from different Bitwarden repositories
 
 ## Agent Instructions
 
@@ -137,6 +141,6 @@ pytype src
 
 **For rule development:**
 
--   Rules affect hundreds of other Bitwarden repositories
--   Start with WARNING level, coordinate rollout, upgrade to ERROR only after validation
--   **Never deploy ERROR-level rules without extensive testing and coordination**
+- Rules affect hundreds of other Bitwarden repositories
+- Start with WARNING level, coordinate rollout, upgrade to ERROR only after validation
+- **Never deploy ERROR-level rules without extensive testing and coordination**

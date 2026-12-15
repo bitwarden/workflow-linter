@@ -18,78 +18,88 @@ To see an example of Workflow Linter in practice in GitHub Actions, see the [com
 ## Setup
 
 1. **Create the virtual environment:**
-   ```bash
-   python3.13 -m venv /Users/$USER/bitwarden_workflow_linter_venv
-   ```
+
+    ```bash
+    python3.13 -m venv /Users/$USER/bitwarden_workflow_linter_venv
+    ```
 
 2. **Activate the virtual environment:**
-   ```bash
-   source /Users/$USER/bitwarden_workflow_linter_venv/bin/activate
-   ```
+    ```bash
+    source /Users/$USER/bitwarden_workflow_linter_venv/bin/activate
+    ```
 
 ## Installation
 
 ### From PyPI
+
 This is the recommended method for most users. Installing from PyPI ensures you get the latest stable release and is the easiest way to install and update the package.
 
-
 1. **Install Bitwarden Workflow Linter:**
-   ```bash
-   pip install --upgrade bitwarden_workflow_linter
-   ```
+
+    ```bash
+    pip install --upgrade bitwarden_workflow_linter
+    ```
 
 2. **Deactivate the virtual environment (optional):**
-   ```bash
-   deactivate
-   ```
+    ```bash
+    deactivate
+    ```
+
 #### Using pipx
 
 Alternatively, you can install `bwwl` globally using `pipx` to keep it isolated:
 
 1. **Install Bitwarden Workflow Linter:**
-   ```bash
-   pipx install bitwarden_workflow_linter --python python3.13
-   ```
+    ```bash
+    pipx install bitwarden_workflow_linter --python python3.13
+    ```
 
 This method is ideal for running `bwwl` as a standalone CLI tool without managing a virtual environment manually.
 
 ### From GitHub Release
+
 Use this method if you need a specific version of the package that is not yet available on PyPI, or if you want to access pre-release versions.
 
 1. **Download the release tarball or zip file from GitHub:**
-   ```bash
-   wget https://github.com/bitwarden/workflow-linter/archive/refs/tags/vX.Y.Z.tar.gz
-   tar -xzf vX.Y.Z.tar.gz
-   cd workflow-linter-X.Y.Z
-   ```
+
+    ```bash
+    wget https://github.com/bitwarden/workflow-linter/archive/refs/tags/vX.Y.Z.tar.gz
+    tar -xzf vX.Y.Z.tar.gz
+    cd workflow-linter-X.Y.Z
+    ```
 
 2. **Install the package:**
-   ```bash
-   pip install .
-   ```
+
+    ```bash
+    pip install .
+    ```
 
 3. **Deactivate the virtual environment (optional):**
-   ```bash
-   deactivate
-   ```
+    ```bash
+    deactivate
+    ```
 
 ### Locally
-This method is useful for developers who want to contribute to the project or need to make local modifications to the source code. *Make sure to follow the virtual environment prerequisite setup*
+
+This method is useful for developers who want to contribute to the project or need to make local modifications to the source code. _Make sure to follow the virtual environment prerequisite setup_
+
 1. **Clone the repository:**
-   ```bash
-   git clone git@github.com:bitwarden/workflow-linter.git
-   cd workflow-linter
-   ```
+
+    ```bash
+    git clone git@github.com:bitwarden/workflow-linter.git
+    cd workflow-linter
+    ```
 
 2. **Install the package:**
-   ```bash
-   pip install -e .
-   ```
+
+    ```bash
+    pip install -e .
+    ```
 
 3. **Deactivate the virtual environment (optional):**
-   ```bash
-   deactivate
-   ```
+    ```bash
+    deactivate
+    ```
 
 ## Usage
 
@@ -154,6 +164,7 @@ options:
 ```
 
 > **Note:** `--strict` and `--errors-only` are mutually exclusive.
+
 ## Pre-commit Hook Setup
 
 ### Navigate to the `.git/hooks` directory in the repository you wish to lint:
@@ -198,7 +209,17 @@ Try committing a change to the repository. The pre-commit hook should run the wo
 ## Development
 
 ### Setup
+
 Refer to the [Locally](#locally) instructions above to clone the repository and install the package.
+
+### Node tooling (pre-commit hooks)
+
+Git hooks (`husky`, `lint-staged`, `prettier`) are managed with `pnpm`, pinned via the `packageManager` field in `package.json`. Install `pnpm` with `corepack` (do not use `npm i -g pnpm`):
+
+```bash
+corepack enable
+pnpm install
+```
 
 ### Testing
 
