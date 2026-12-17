@@ -214,7 +214,9 @@ Refer to the [Locally](#locally) instructions above to clone the repository and 
 
 ### Node tooling (pre-commit hooks)
 
-Git hooks (`husky`, `lint-staged`, `prettier`) are managed with `pnpm`, pinned via the `packageManager` field in `package.json`. Install `pnpm` with `corepack` (do not use `npm i -g pnpm`):
+Git hooks (`husky`, `lint-staged`, `prettier`) are managed with `pnpm`, pinned via the `packageManager` field in `package.json`. Install `pnpm` with `corepack` (do not use `npm i -g pnpm`).
+
+Requires Node.js 22.22.1 or later. Node.js 25 and later no longer bundle Corepack, so install it first (for example `brew install corepack` or `npm i -g corepack`).
 
 ```bash
 corepack enable

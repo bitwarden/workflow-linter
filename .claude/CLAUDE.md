@@ -26,6 +26,7 @@ pipenv shell
 pip install -e .
 
 # Git hooks (husky/lint-staged/prettier) - install pnpm via corepack, never `npm i -g pnpm`
+# Requires Node >= 22.22.1; Node 25+ doesn't bundle corepack (install it first, e.g. `brew install corepack`)
 corepack enable
 pnpm install
 
